@@ -14,5 +14,5 @@ CraftMarket is a frontend demonstration marketplace celebrating handmade goods f
 8. **Contacts** - Petropavlovsk showroom details and custom inquiry form with rounded dropdown menu.
 9. **Footer** - Copyright and quick section links.
 
-**Author** - Danil Izmailov
+## Author - Danil Izmailov
 
