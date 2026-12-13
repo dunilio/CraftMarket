@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #f6fbfa;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eaf5f3;
+  --color-primary: #2A9D8F;
+  --color-primary-dark: #218074;
+  --color-accent: #F4A261;
+  --color-accent-dark: #e08b45;
+  --color-text: #1c2526;
+  --color-text-muted: #536466;
+  --color-border: #d5e6e3;
+  --spacing-section: 4rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Topic 2: Tag selector vs. descendant & class selectors */
+a {
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.text-link {
+  color: var(--color-primary);
+}
+
+.text-link:hover {
+  color: var(--color-primary-dark);
+}
+
+.site-nav a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--color-primary);
+}
+
+/* Topic 2 & 5: Accessible focus-visible indicator across interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Topic 3 & 4: Custom section container & card shadow */
+.craft-section {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: var(--spacing-section) 1.25rem;
+}
+
+.craft-card-shadow {
+  box-shadow: 0 0.25rem 0.75rem rgba(42, 157, 143, 0.08);
+}
+
+.craft-card-shadow:hover {
+  box-shadow: 0 0.5rem 1.25rem rgba(42, 157, 143, 0.16);
+}
+
+/* Topic 5: Responsive image safeguard */
+img {
+  max-width: 100%;
+  display: block;
+}
