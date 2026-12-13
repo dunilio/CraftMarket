@@ -652,7 +652,7 @@ export default function HomePage() {
       {/* 9. FOOTER */}
       <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-8 text-sm text-[var(--color-text-muted)]">
         <div className="mx-auto flex max-w-[75rem] flex-col items-center justify-between gap-4 sm:flex-row">
-          <p>&copy; 2026 CraftMarket - Local Makers Marketplace. All rights reserved.</p>
+          <p>&copy; 2026 CraftMarket - Local Makers Marketplace.</p>
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-5">
             <a href="#categories" className="text-link">Categories</a>
             <a href="#catalogue" className="text-link">Catalogue</a>
