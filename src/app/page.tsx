@@ -37,7 +37,6 @@ export default function HomePage() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isBasketOpen, setIsBasketOpen] = useState(false);
 
-  // Contact form & custom rounded dropdown state
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [inquiryTopic, setInquiryTopic] = useState(INQUIRY_TOPICS[0]);
   const [topicMenuOpen, setTopicMenuOpen] = useState(false);
@@ -99,7 +98,6 @@ export default function HomePage() {
     );
   }
 
-  // Filter by category and search (title or materials), then sort by price
   const filteredProducts = PRODUCTS.filter((product) => {
     const matchesCategory =
       selectedCategory === "All" || product.category === selectedCategory;
@@ -125,7 +123,6 @@ export default function HomePage() {
 
   return (
     <div id="top" className="flex min-h-screen flex-col">
-      {/* 1. HEADER */}
       <Header
         favoritesCount={favoriteIds.length}
         basketCount={totalBasketCount}
@@ -133,7 +130,6 @@ export default function HomePage() {
       />
 
       <main className="flex-1">
-        {/* 2. HERO SECTION */}
         <section
           aria-labelledby="hero-heading"
           className="border-b border-[var(--color-border)] bg-gradient-to-br from-[#eaf5f3] via-[#f6fbfa] to-[#fef4eb] px-5 py-14 sm:py-20"
@@ -170,7 +166,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. CATEGORIES SECTION */}
         <section id="categories" aria-labelledby="categories-heading" className="craft-section pb-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -229,13 +224,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. PRODUCT CATALOGUE SECTION */}
         <section id="catalogue" aria-labelledby="catalogue-heading" className="craft-section pt-4">
           <h2 id="catalogue-heading" className="sr-only">
             Product Catalogue
           </h2>
 
-          {/* Search & Price Sorting Controls */}
           <div className="mb-7 grid gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:grid-cols-12 sm:items-end">
             <div className="sm:col-span-7">
               <label
@@ -326,7 +319,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Responsive Product Grid */}
           {filteredProducts.length === 0 ? (
             <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-10 text-center">
               <p className="text-base font-semibold text-[var(--color-text)]">
@@ -365,7 +357,6 @@ export default function HomePage() {
           )}
         </section>
 
-        {/* 5. MAKER PROFILE SECTION (Danil Derevo) */}
         <MakerProfile
           onExploreEcoGoods={() => {
             setSelectedCategory("Woodwork");
@@ -373,7 +364,6 @@ export default function HomePage() {
           }}
         />
 
-        {/* 6. BENEFITS SECTION */}
         <section id="benefits" aria-labelledby="benefits-heading" className="craft-section">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-[#2A9D8F]">
@@ -410,7 +400,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 7. FAVORITES SECTION */}
         <section
           id="favorites"
           aria-labelledby="favorites-heading"
@@ -464,7 +453,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 8. CONTACTS SECTION */}
         <section id="contacts" aria-labelledby="contacts-heading" className="craft-section">
           <div className="grid gap-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-10 md:grid-cols-12">
             <div className="md:col-span-5">
@@ -540,7 +528,6 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Custom Rounded Inquiry Topic Dropdown */}
               <div ref={topicMenuRef} className="relative">
                 <label
                   id="contact-topic-label"
@@ -649,7 +636,6 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* 9. FOOTER */}
       <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-8 text-sm text-[var(--color-text-muted)]">
         <div className="mx-auto flex max-w-[75rem] flex-col items-center justify-between gap-4 sm:flex-row">
           <p>&copy; 2026 CraftMarket - Local Makers Marketplace.</p>
@@ -662,7 +648,6 @@ export default function HomePage() {
         </div>
       </footer>
 
-      {/* Interactive Product Details Modal & Basket Drawer */}
       <ProductDetailModal
         product={selectedProduct}
         isFavorite={selectedProduct ? favoriteIds.includes(selectedProduct.id) : false}

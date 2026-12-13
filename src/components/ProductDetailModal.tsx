@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Product } from "@/types/marketplace";
 
 interface ProductDetailModalProps {
@@ -44,9 +45,12 @@ export default function ProductDetailModal({
 
         <div className="mt-4 grid gap-6 md:grid-cols-2">
           <div className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)]">
-            <img
+            <Image
               src={product.imageUrl}
               alt={product.imageAlt}
+              width={800}
+              height={600}
+              sizes="(min-width: 768px) 50vw, 100vw"
               className="aspect-[4/3] h-full w-full object-cover"
             />
           </div>

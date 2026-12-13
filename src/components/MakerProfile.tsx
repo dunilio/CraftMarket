@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { FEATURED_MAKER } from "@/data/products";
 
 interface MakerProfileProps {
@@ -14,10 +15,12 @@ export default function MakerProfile({ onExploreEcoGoods }: MakerProfileProps) {
       <div className="craft-section grid items-center gap-8 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="mx-auto max-w-sm overflow-hidden rounded-2xl border-2 border-[#2A9D8F]/35 bg-[var(--color-surface)] shadow-md">
-            <img
+            <Image
               src={FEATURED_MAKER.avatarUrl}
               alt={FEATURED_MAKER.avatarAlt}
-              loading="lazy"
+              width={384}
+              height={384}
+              sizes="(max-width: 384px) 100vw, 384px"
               className="aspect-square w-full object-cover"
             />
           </div>

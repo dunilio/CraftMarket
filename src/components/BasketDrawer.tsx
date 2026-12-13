@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import type { BasketItem } from "@/types/marketplace";
 
 interface BasketDrawerProps {
@@ -81,9 +82,12 @@ export default function BasketDrawer({
                   key={product.id}
                   className="flex items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-3"
                 >
-                  <img
+                  <Image
                     src={product.imageUrl}
                     alt={product.imageAlt}
+                    width={64}
+                    height={64}
+                    sizes="64px"
                     className="h-16 w-16 shrink-0 rounded-lg object-cover"
                   />
                   <div className="min-w-0 flex-1">

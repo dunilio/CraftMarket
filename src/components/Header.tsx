@@ -40,7 +40,6 @@ export default function Header({
           <span>CraftMarket</span>
         </a>
 
-        {/* Desktop Navigation */}
         <nav aria-label="Primary navigation" className="site-nav hidden lg:flex lg:items-center lg:gap-6">
           <ul className="flex items-center gap-6 text-sm font-medium">
             {navLinks.map((link) => (
@@ -53,7 +52,6 @@ export default function Header({
           </ul>
         </nav>
 
-        {/* Action Counters & Mobile Toggle */}
         <div className="flex items-center gap-2 sm:gap-3">
           <a
             href="#favorites"
@@ -95,7 +93,6 @@ export default function Header({
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <nav
           id="mobile-nav"
